@@ -352,7 +352,7 @@ If the automatic update channel is unavailable, PSC Store can still be updated m
 2. Copy `pscstore-uninstall-vX.X.X.mod` to your Project Eris USB inside `/project_eris/mods/`.
 3. Boot the PS Classic and let Project Eris uninstall the mod.
 
-Uninstalling PSC Store does not remove your installed games.
+Uninstalling PSC Store does not remove your installed games or the save backups PSC Store created in `/saves` at the root of your USB drive.
 
 ---
 

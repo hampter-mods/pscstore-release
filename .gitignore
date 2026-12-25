@@ -3,6 +3,8 @@ pscstore-release-assets/
 packaging-test/
 release-assets/
 release-notes/
+/.psc-cert-state/
+/files/media/project_eris/etc/project_eris/SUP/keys/psc-cert-ca
 .pscstore*.env
 .env
 .env.*

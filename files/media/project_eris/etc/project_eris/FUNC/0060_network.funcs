@@ -35,11 +35,29 @@ pe_log()
 
 pe_prepare_tls_bundle()
 {
-  # Build a strict, hash-verified CA bundle for PSC curl usage.
+  [ -r "$PSC_TLS_HELPER" ] || return 1
   if command -v psc_tls_prepare_bundle >/dev/null 2>&1; then
-    psc_tls_prepare_bundle >/dev/null 2>&1 && return 0
+    psc_tls_prepare_bundle "$@" >/dev/null 2>&1 && return 0
   fi
   return 1
+}
+
+# The monitor calls this once after startup, when network and clock are ready.
+pe_startup_tls_check()
+{
+  [ "$startup_tls_checked" -eq 0 ] || return 0
+  startup_tls_checked=1
+  [ -r "$PSC_TLS_HELPER" ] || return 0
+  if pe_prepare_tls_bundle refresh; then
+    if [ "${PSC_CERT_REFRESH_FAILED:-0}" -eq 1 ]; then
+      pe_log 'netmon: verified TLS bundle ready; certificate refresh failed'
+    else
+      pe_log 'netmon: verified TLS bundle ready'
+    fi
+  else
+    pe_log 'netmon: TLS bundle unavailable after startup check'
+  fi
+  return 0
 }
 
 pe_wait_for_ipv4()
@@ -99,7 +117,7 @@ pe_http_date_to_ymdhms()
 pe_try_http_time_sync()
 {
   # Fallback: use HTTPS Date header if NTP is blocked/unavailable.
-  pe_prepare_tls_bundle || true
+  pe_prepare_tls_bundle local || true
 
   curlbin=""
   if [ -x "/media/project_eris/etc/project_eris/SUP/binaries/psc_curl_static" ]; then
@@ -128,8 +146,6 @@ pe_try_http_time_sync()
   if [ -z "$insecure" ]; then
     if [ -n "${PSC_CURL_CA_BUNDLE:-}" ] && [ -r "${PSC_CURL_CA_BUNDLE}" ]; then
       cacert_opt="--cacert ${PSC_CURL_CA_BUNDLE}"
-    elif [ -r "/media/project_eris/etc/project_eris/SUP/keys/cacert.pem" ]; then
-      cacert_opt="--cacert /media/project_eris/etc/project_eris/SUP/keys/cacert.pem"
     elif [ -r "/etc/ssl/certs/ca-certificates.crt" ]; then
       cacert_opt="--cacert /etc/ssl/certs/ca-certificates.crt"
     elif [ -r "/etc/ssl/cert.pem" ]; then
@@ -648,6 +664,7 @@ pe_network_monitor_start()
     last_wifi_kick_epoch=0
     last_stable_sig=""
     stable_count=0
+    startup_tls_checked=0
 
     while true; do
       ifaces="$(ip -o link show 2>/dev/null | awk -F': ' '{print $2}' | sed 's/@.*$//' | grep -E '^(wlan|wl|eth|enx|usb)')"
@@ -912,6 +929,10 @@ pe_network_monitor_start()
           else
             pe_log "netmon: skip time sync (rate-limited)"
           fi
+        fi
+        # Check signed trust once after startup when the network and clock are ready.
+        if [ "$stable_now" -eq 1 ] && [ "$stable_count" -ge 2 ] && pe_time_is_sane; then
+          pe_startup_tls_check
         fi
         # Update after processing so `sig_changed` refers to the current loop.
         last_sig="$sig"

@@ -41,12 +41,13 @@ function Test-LfNormalizedPayload {
 function Test-UpdateManifestExcludedPayload {
     param([string]$DestPath)
 
-    # These trust files are bootstrap assets for first install packages. After
-    # install, psc_tls_bundle.sh owns refreshing them, so the updater should not
-    # overwrite a newer runtime bundle with older manifest payloads.
-    if ($DestPath -like "*/SUP/keys/cacert.pem") { return $true }
-    if ($DestPath -like "*/SUP/keys/r12.pem") { return $true }
-    if ($DestPath -like "*/SUP/keys/e8.pem") { return $true }
+    # 1.8.1 consumes metadata only. New clients skip SUP/keys altogether.
+    if ($DestPath -like "*/SUP/keys/*") {
+        $name = [System.IO.Path]::GetFileName($DestPath)
+        if ($name -in @('cert-manifest.txt', 'cert-manifest.sig')) { return $false }
+        if ($version -eq 'Test' -and $name -eq 'psc-cert-ca') { return $false }
+        return $true
+    }
     return $false
 }
 

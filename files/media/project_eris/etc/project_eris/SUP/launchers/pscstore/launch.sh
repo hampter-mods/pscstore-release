@@ -55,26 +55,28 @@ export PSCSTORE_UPDATE_GITHUB_REPO="hampter-mods/pscstore-release"
 export PSCSTORE_UPDATE_GITHUB_BRANCH="main"
 export PSCSTORE_UPDATE_MANIFEST_URL="https://raw.githubusercontent.com/${PSCSTORE_UPDATE_GITHUB_REPO}/${PSCSTORE_UPDATE_GITHUB_BRANCH}/manifest.tsv"
 export PSCSTORE_UPDATE_BASE_URL="https://raw.githubusercontent.com/${PSCSTORE_UPDATE_GITHUB_REPO}/${PSCSTORE_UPDATE_GITHUB_BRANCH}/files"
+unset PSCSTORE_TEST_RELEASE_VERSION
 PSC_TLS_HELPER="/media/project_eris/etc/project_eris/SUP/scripts/psc_tls_bundle.sh"
+unset PSC_CURL_CA_BUNDLE
 if [ -r "$PSC_TLS_HELPER" ]; then
   . "$PSC_TLS_HELPER"
-  psc_tls_prepare_bundle >/dev/null 2>&1 || true
-fi
-if [ -z "${PSC_CURL_CA_BUNDLE:-}" ]; then
-  for _ca in \
-    /media/project_eris/etc/project_eris/SUP/keys/cacert.pem \
-    /etc/ssl/certs/ca-certificates.crt \
-    /etc/ssl/cert.pem \
-    /etc/pki/tls/certs/ca-bundle.crt
-  do
-    if [ -r "$_ca" ]; then
-      export PSC_CURL_CA_BUNDLE="$_ca"
-      break
+  tls_prepare_mode=local
+  if psc_tls_time_is_sane && psc_tls_network_ready; then
+    tls_prepare_mode=refresh
+  fi
+  if ! psc_tls_prepare_bundle "$tls_prepare_mode" >/dev/null 2>&1; then
+    echo "[launch][warn] verified certificate bundle unavailable"
+    if psc_tls_write_placeholder; then
+      export PSC_CURL_CA_BUNDLE="$PSC_TLS_BUNDLE"
     fi
-  done
+  fi
 fi
 if [ "${PSCSTORE_LOGGING:-0}" = "1" ] && [ -z "${PSC_CURL_CA_BUNDLE:-}" ]; then
-  echo "[launch][warn] no CA bundle found; HTTPS verification may fail if curl has no built-in trust store"
+  echo "[launch][warn] could not create the certificate bundle path; HTTPS requests will fail"
+fi
+if [ -z "${PSC_CURL_CA_BUNDLE:-}" ]; then
+  # Fail closed if even the placeholder cannot be created.
+  export PSC_CURL_CA_BUNDLE="/dev/null"
 fi
 
 # Persistent paths for history/time-sync status.
