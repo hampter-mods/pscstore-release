@@ -404,6 +404,19 @@ launch_retroarch_from_StockUI(){
         cp "/data/AppData/sony/pcsx/.pcsx/sstates/${INTERCEPT_GAME_ID}.000.res" "/data/AppData/sony/pcsx/.pcsx/sstates/${INTERCEPT_GAME_ID}.000"
       fi
     fi
+    # A swap can finish after intercept checks a reused mount. Open the
+    # drive again while reading the mounted SYSTEM.CNF, before moving the save.
+    if [ "${INTERCEPT_GAME_ID}" = "disc_launcher" ] && [ "${REUSED_MOUNT}" = "1" ]; then
+      local resume_serial
+      resume_serial="$(extract_disc_launcher_serial_from_cnf "${SYSTEM_CNF}" 2>/dev/null 3< "${CDROM_DEV}")"
+      if [ -z "${resume_serial}" ] || [ "${resume_serial}" != "${REF_SERIAL}" ]; then
+        echo "[PROJECT ERIS](ERROR) disc_launcher: resume blocked before state transfer (ref=${REF_SERIAL:-missing}, cur=${resume_serial:-unreadable})"
+        resume_ui_menu
+        show_disc_launcher_wrong_disc_screen
+        echo -n 1 > "/data/power/disable"
+        exit 0
+      fi
+    fi
     mv "/data/AppData/sony/pcsx/.pcsx/sstates/${INTERCEPT_GAME_ID}.000" "${RA_SAVESTATE_PATH}/${RA_CONTENT_ID}.state.auto"
   fi
   #  Launch retroarch

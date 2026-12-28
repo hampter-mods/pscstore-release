@@ -720,6 +720,12 @@ if [ "${LAUNCH_RA_FROM_STOCK_UI}" = "1" ] || [ "${RA_GAME}" = true ] || \
     while [ "${k}" -lt "${FS_TRIES}" ]; do
       # Only count it as "ready" if there is at least one entry in the root
       CONTENT_PRESENT="$(ls -A "${MOUNT_PT}" 2>/dev/null | head -n 1)"
+      # A cached directory can still look ready after a swap. Opening the
+      # drive read-only lets Linux process media changes before we look up
+      # SYSTEM.CNF. If the drive isn't ready, use the existing readiness loop.
+      if [ "${INTERCEPT_SAVE_STATE}" = true ] && [ "${REUSED_MOUNT}" -eq 1 ]; then
+        true 2>/dev/null 3< "${CDROM_DEV}" || CONTENT_PRESENT=""
+      fi
       if [ -n "${CONTENT_PRESENT}" ]; then
         FS_READY=1
         break
