@@ -27,17 +27,6 @@ External Sources is disabled by default. PSC Store can still be used for local l
 | :---: | :---: | :---: |
 | [![Watch the installation tutorial](https://i.ytimg.com/vi/PSsusQ9H9cY/mqdefault.jpg)](https://www.youtube.com/watch?v=PSsusQ9H9cY) | [![Watch the disc tutorial](https://i.ytimg.com/vi/PUEc6UpoObU/mqdefault.jpg)](https://www.youtube.com/watch?v=PUEc6UpoObU) | [![Watch the Wi-Fi download tutorial](https://i.ytimg.com/vi/TNIXrcv3HZo/mqdefault.jpg)](https://www.youtube.com/watch?v=TNIXrcv3HZo) |
 
-<details>
-  <summary>Embedded players (unavailable on GitHub)</summary>
-
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/PSsusQ9H9cY?si=0mFIVloL1MjutRma" title="Install PSC Store on Project Eris" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/PUEc6UpoObU?si=68GmxwLDD3mcbAMx" title="Play and import PS1 discs with PSC Store" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-  <iframe width="560" height="315" src="https://www.youtube.com/embed/TNIXrcv3HZo?si=2Ly-CykUo6IBQaX6" title="Download PS1 games over Wi-Fi with PSC Store" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
-</details>
-
 ---
 
 ## Content Notice
