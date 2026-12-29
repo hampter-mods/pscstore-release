@@ -19,7 +19,7 @@ under:
 
 In this repository, the same packaged notices are mirrored under:
 
-`files/media/project_eris/etc/project_eris/SUP/launchers/pscstore/licenses`
+[`files/media/project_eris/etc/project_eris/SUP/launchers/pscstore/licenses`](https://github.com/hampter-mods/pscstore-release/tree/main/files/media/project_eris/etc/project_eris/SUP/launchers/pscstore/licenses)
 
 Those third-party notices include, among others, references for Project Eris /
 ModMyClassic scripts, RetroArch, PCSX-ReARMed, libcrypt-patcher / lcp, 7-Zip,
@@ -35,3 +35,6 @@ upstream license obligation.
 All third-party names, trademarks, project names, and product names remain the
 property of their respective owners. Mention of a project, product, or service
 does not imply endorsement, sponsorship, or affiliation.
+
+PSC Store is not affiliated with, endorsed by, or sponsored by Sony Interactive
+Entertainment, Project Eris, or ModMyClassic.
