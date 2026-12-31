@@ -35,6 +35,8 @@ PSC Store is a library management tool for Project Eris. Optional download-link,
 
 Game database details and cover art are read from the metadata already provided by the preexisting Project Eris setup. PSC Store's bundled database is a lightly adjusted version of that same database, changed only to add the PS1 Game Disc entry and Homebrew entries, and tighten genre metadata. PSC Store also adds homebrew cover art from community user-driven/generated sources where available. See Credits and References for attribution and cover-art notes.
 
+PSC Store does not host, bundle, mirror, store, or include copyrighted games, BIOS files, ROMs, or disc images.
+
 PSC Store does not provide or maintain game download sources. No external game-download links are included by default.
 
 When External Sources is enabled, PSC Store creates a blank source TSV file in the root of your Project Eris USB:
@@ -360,7 +362,7 @@ If the automatic update channel is unavailable, PSC Store can still be updated m
 2. Copy `pscstore-uninstall-vX.X.X.mod` to your Project Eris USB inside `/project_eris/mods/`.
 3. Boot the PS Classic and let Project Eris uninstall the mod.
 
-Uninstalling PSC Store does not remove your installed games or the save backups PSC Store created in `/saves` at the root of your USB drive.
+Uninstalling PSC Store does not remove your installed games, the save backups PSC Store created in `/saves`, or the `/ps1_external_sources.tsv` file at the root of your USB drive.
 
 ---
 
