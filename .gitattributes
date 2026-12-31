@@ -13,12 +13,16 @@ files/media/project_eris/etc/project_eris/SUP/launchers/pscstore/disc-launcher/*
 files/media/project_eris/opt/retroarch/config/retroarch/*.cfg text eol=lf
 *.sh text eol=lf
 
+# Preserve the signed certificate set across checkouts.
+*.pem text eol=lf
+cert-manifest.txt text eol=lf
+cert-manifest.sig binary
+
 *.bin binary
 *.db binary
 *.jpg binary
 *.ko binary
 *.mod binary
-*.pem text eol=lf
 *.png binary
 *.so binary
 *.wav binary
